@@ -25,7 +25,7 @@ sqlalchemy==2.1.10
 typing_extensions==4.16.0
 urllib3==2.6.2
 werkzeug==3.1.4
-wtforms==3.0.1
+wtforms==3.3.2
 
 ##############################################################################################################
 # The package version of selenium is linked to the setup of the test environment (e.g. the version of Chrome).
