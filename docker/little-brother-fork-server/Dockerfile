@@ -1,7 +1,7 @@
 # Master server built from this checkout (not from upstream release archives).
 # Build from the repository root, with the submodules checked out:
 #   podman build -t little-brother-server -f docker/little-brother-fork-server/Dockerfile .
-FROM docker.io/library/python:3.12-slim
+FROM docker.io/library/python:3.15-slim
 
 WORKDIR /opt/little-brother
 
