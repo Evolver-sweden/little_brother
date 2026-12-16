@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # Note: flask, werkzeug, wtforms, requests, urllib3 etc. are also pinned by the
+  # submodules in contrib/. A PR bumping one of those fails CI until the pin there
+  # is changed as well.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /docker/little-brother-fork-server
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -18,3 +18,4 @@ debian
 .scannerwork
 .dev-env-settings.sh
 /scratch/
+docker/little-brother-fork-server/little-brother.config

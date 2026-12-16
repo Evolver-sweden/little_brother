@@ -185,6 +185,7 @@ def test_user_manager(default_device_activation_manager_config, user_manager_wit
     local_user_manager = manager.user_manager
     assert local_user_manager is not None
     assert user_manager_with_activity_forbidden == local_user_manager
+    assert not local_user_manager.get_current_user_status(p_session_context=None, p_username="user").activity_allowed
 
 
 @pytest.mark.skipif(os.getenv("NO_IPTABLES"), reason="no iptables allowed")
