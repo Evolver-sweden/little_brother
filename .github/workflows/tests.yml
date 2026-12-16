@@ -1,0 +1,59 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: python:3.12-slim
+      # NET_ADMIN: the firewall tests run iptables. shm-size: needed by Chromium.
+      options: --cap-add NET_ADMIN --shm-size=1g
+    env:
+      PYTHONPATH: .:contrib/python_base_app:contrib/some_flask_helpers
+    steps:
+      - name: Install system packages
+        run: |
+          apt-get update
+          apt-get install -y git sudo iptables procps iputils-ping chromium chromium-driver
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install Python packages
+        run: |
+          pip install -r requirements.txt \
+            -r contrib/python_base_app/requirements.txt \
+            -r contrib/some_flask_helpers/requirements.txt \
+            pytest-timeout
+      # Deselected: abstract base classes that pytest collects by mistake,
+      # test_pytest.py (runs pytest a second time) and test_prometheus.py
+      # (port clash with an earlier test, so it gets its own step).
+      # web_angular is skipped since the Angular frontend is not built here.
+      - name: Unit and web tests
+        run: |
+          python -m pytest little_brother --timeout=90 \
+            --ignore=little_brother/test/web_angular \
+            --deselect little_brother/test/test_pytest.py \
+            --deselect little_brother/test/test_prometheus.py \
+            -k 'not BaseTestCasePersistentEntityManager'
+      - name: Prometheus test
+        run: python -m pytest little_brother/test/test_prometheus.py
+      - name: Compile translations
+        run: pybabel compile -d little_brother/translations
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build server image
+        run: docker build -f docker/little-brother-fork-server/Dockerfile .

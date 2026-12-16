@@ -1,0 +1,4 @@
+.git
+**/__pycache__
+**/little-brother.config
+littlebrother-frontend/node_modules

@@ -1,0 +1,16 @@
+services:
+  little-brother:
+    build:
+      context: ../..
+      dockerfile: docker/little-brother-fork-server/Dockerfile
+    image: little-brother-server
+    restart: unless-stopped
+    ports:
+      # Local only by default. Clients need LB_BIND=<the master's LAN or VPN address>.
+      - "${LB_BIND:-127.0.0.1}:5555:5555"
+    volumes:
+      - ./little-brother.config:/etc/little-brother.config:ro
+      - little-brother-data:/var/spool/little-brother
+
+volumes:
+  little-brother-data:

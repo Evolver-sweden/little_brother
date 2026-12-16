@@ -1,0 +1,28 @@
+# Copy to little-brother.config (ignored by git) and replace every CHANGE_ME.
+[LittleBrother]
+check_interval=5
+
+[RuleHandler]
+
+[AppControl]
+# The master only administers; clients scan their own processes.
+scan_active=false
+# Seconds a client may be out of contact before it ends the children's sessions
+# (default 50). The value set here is pushed to the clients.
+maximum_time_without_send_events=900
+
+[StatusServer]
+port=5555
+app_secret=CHANGE_ME_random_string
+
+[UnixUserHandler]
+admin_username=admin
+admin_password=CHANGE_ME_admin_password
+
+[MasterConnector]
+access_token=CHANGE_ME_shared_token
+
+[Persistence]
+database_driver=sqlite
+sqlite_dir=/var/spool/little-brother
+sqlite_filename=little-brother.sqlite.db
